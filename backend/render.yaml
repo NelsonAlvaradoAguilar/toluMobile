@@ -1,14 +1,33 @@
+databases:
+  - name: tuktuk-db
+    databaseName: tuktuk_db
+    user: tuktuk_user
+    plan: free
+
 services:
   - type: web
     name: tuktuk-backend
     runtime: python
     rootDir: backend
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
+      - key: APP_NAME
+        value: TukTuk Ride Platform
+      - key: ENV
+        value: production
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: tuktuk-db
+          property: connectionString
       - key: SECRET_KEY
-        sync: false
+        generateValue: true
       - key: CORS_ORIGINS
-        value: https://your-frontend-domain.vercel.app
+        value: https://frontend-2rv2ucfil-nelsons-projects-2185522e.vercel.app

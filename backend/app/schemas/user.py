@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 
 from app.models.enums import UserRole
 
@@ -8,7 +8,7 @@ from app.models.enums import UserRole
 class UserOut(BaseModel):
     id: int
     name: str
-    email: EmailStr
+    email: str
     phone: str
     role: UserRole
     created_at: datetime

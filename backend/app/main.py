@@ -18,7 +18,7 @@ app.add_middleware(SlowAPIMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=settings.get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -38,6 +38,7 @@ def startup_event():
         seed_initial_data(db)
     finally:
         db.close()
+02.0
 
 
 @app.get("/health")
